@@ -1,0 +1,9 @@
+flag,n_flagged,percent_of_audited,interpretation
+flag_large_jump_50x_median_step,5326,71.74996632089452,diagnostic screening indicator; not an exclusion rule
+flag_baseline_instability_5x_typical_amplitude,864,11.639498854910414,diagnostic screening indicator; not an exclusion rule
+flag_p95_window_amplitude_10x_typical,2,0.026943284386366697,diagnostic screening indicator; not an exclusion rule
+flag_max_window_amplitude_10x_typical,4,0.053886568772733394,diagnostic screening indicator; not an exclusion rule
+flag_adjacent_1s_baseline_jump_5x_typical_amplitude,8,0.10777313754546679,diagnostic screening indicator; not an exclusion rule
+flag_missing_samples,0,0.0,diagnostic screening indicator; not an exclusion rule
+flag_gap_rejected_by_adapter,0,0.0,diagnostic screening indicator; not an exclusion rule
+flag_low_extractor_quality_lt_025,2,0.026943284386366697,diagnostic screening indicator; not an exclusion rule
