@@ -1,0 +1,5 @@
+dataset,n_input_segments,n_reached_hrv_call,n_not_reached_hrv_call,n_preprocessing_exceptions,n_period_extraction_exceptions,n_fewer_than_3_ibi_among_hrv_calls,median_duration_s_hrv_calls,p10_duration_s_hrv_calls,p90_duration_s_hrv_calls,fraction_hrv_calls_with_rr_span_ge_60s,n_hrv_calls_with_any_join_boundary,n_hrv_calls_with_ibi_crossing_exact_join,n_hrv_calls_with_ibi_overlapping_join_mask,all_pre_hrv_status_counts
+Aurora-BP,30,30,0,0,0,0,19.968,17.7992,21.9936,0.0,0,0,0,"{""reached_hrv_call"": 30}"
+PPG-BP,30,30,0,0,0,0,6.304,6.304,6.304,0.0,30,30,30,"{""reached_hrv_call"": 30}"
+PulseDB-Vital,30,30,0,0,0,0,10.0,10.0,10.0,0.0,0,0,0,"{""reached_hrv_call"": 30}"
+SWCS,30,30,0,0,0,0,30.0,30.0,30.0,0.0,0,0,0,"{""reached_hrv_call"": 30}"

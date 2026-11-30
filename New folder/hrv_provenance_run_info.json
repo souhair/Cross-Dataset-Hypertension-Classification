@@ -1,0 +1,49 @@
+{
+  "analysis": "HRV per-segment extraction provenance audit",
+  "started_utc": "2026-11-30T13:14:59.724744+00:00",
+  "finished_utc": "2026-11-30T13:20:37.570417+00:00",
+  "repository_root": "C:\\A- third year\\FinalProj\\aurora021020206",
+  "datasets": [
+    "Aurora-BP",
+    "PPG-BP",
+    "PulseDB-Vital",
+    "SWCS"
+  ],
+  "raw_roots": {
+    "Aurora-BP": "C:\\A- third year\\Aurora",
+    "PPG-BP": "C:\\A- third year\\FinalProj\\aurora021020206\\5459299\\PPG-BP Database\\Data File",
+    "PulseDB-Vital": "C:\\A- third year\\FinalProj\\aurora021020206\\pulsedb_vital",
+    "SWCS": "C:\\A- third year\\FinalProj\\aurora021020206\\Dataset 4"
+  },
+  "sampling_rate_hz": 125.0,
+  "period_p": 2.0,
+  "max_segments_per_dataset": 30,
+  "production_hrv_function_sha256": "e545c7cd9387f1a883285175617dc32c5319afcfd427f708672a2b53883ace82",
+  "extractor_file_sha256": "1ace63aac859500234abd924964cf65b318c8270b5081e5d1c611a004a66bcf4",
+  "python": "3.14.0",
+  "numpy": "2.5.3",
+  "pandas": "2.3.3",
+  "neurokit2": "0.2.13",
+  "scipy": "1.18.1",
+  "h5py": "3.16.0",
+  "summary": {
+    "n_segment_rows": 120,
+    "n_feature_rows": 960,
+    "n_processing_errors": 0,
+    "instrumented_production_value_mismatches": 0
+  },
+  "interpretation_guardrails": [
+    "Exact-zero HRV outputs are not labelled as failed calculations unless an auditable pathway identifies their provenance.",
+    "The audit distinguishes feature-extraction eligibility failures before the HRV call from HRV zero-return pathways.",
+    "The script records the source extractor's current behavior and does not modify production feature values.",
+    "The production HRV routine receives the unmasked peak sequence; PPG-BP join-boundary overlap is separately quantified.",
+    "The analysis is descriptive and does not use SBP/DBP to estimate HRV or to select features; BP is consulted only to mirror the production extractor's segment eligibility gate."
+  ],
+  "outputs": {
+    "segment_audit": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\results\\hrv_provenance_audit_pilot\\hrv_provenance_by_segment.csv",
+    "feature_long": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\results\\hrv_provenance_audit_pilot\\hrv_provenance_by_feature_long.csv",
+    "dataset_summary": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\results\\hrv_provenance_audit_pilot\\hrv_provenance_dataset_summary.csv",
+    "feature_summary": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\results\\hrv_provenance_audit_pilot\\hrv_provenance_feature_summary.csv",
+    "processing_errors": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\results\\hrv_provenance_audit_pilot\\hrv_provenance_processing_errors.csv"
+  }
+}
