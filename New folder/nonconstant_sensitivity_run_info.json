@@ -1,0 +1,75 @@
+{
+  "purpose": "R2-3 sensitivity excluding shared-constant participant-median features",
+  "source": "Aurora-BP",
+  "targets": [
+    "PPG-BP",
+    "PulseDB-Vital",
+    "SWCS"
+  ],
+  "original_candidate_count": 414,
+  "original_source_filtered_feature_count": 199,
+  "top_ks": [
+    25,
+    50,
+    100
+  ],
+  "filter_definition": "within each target fold, exclude a feature only if both Aurora participant medians and unlabeled target-training participant medians are finite and each distribution has exactly one unique value; features with fewer than min_subjects_for_ks nonmissing medians in either domain are also ineligible for KS ranking",
+  "min_subjects_for_ks": 10,
+  "same_subject_grouped_folds_as_prior_runs": true,
+  "target_train_labels_used_in_filter_or_ranking": false,
+  "target_test_data_used_in_filter_or_ranking": false,
+  "target_train_features_used_as_unlabeled_calibration": true,
+  "models_trained_on": "Aurora-BP source labels only",
+  "fair_comparator_design": "nonconstant full, source-importance top-K, and KS-stability top-K all use the same fold-specific eligible feature pool; original full 199-feature source-only model is retained as historical reference",
+  "primary_metric": "participant-equal-weighted pooled OOF macro OvR AUC",
+  "bootstrap": "paired participant-cluster bootstrap on fixed OOF predictions; Bonferroni family size is K count x target cohort count for each comparison family; model-refitting uncertainty not included",
+  "limitations": [
+    "The shared-constant filter uses unlabeled target-training features; filtered comparisons are transductive target-calibrated analyses, not strict zero-shot transfer.",
+    "Target labels are used by StratifiedGroupKFold for stratification and for final evaluation only; they are not supplied to filter_shared_constants or the KS ranking.",
+    "Participant-median zero variance does not imply zero within-participant segment-level variation; this is a targeted sensitivity definition, not proof that the original feature is globally constant.",
+    "Bootstrap intervals condition on fixed OOF predictions and do not include model-refitting uncertainty."
+  ],
+  "inputs": {
+    "Aurora-BP": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\aurora_unified_v2_fixed.csv",
+      "sha256": "7660cf62ba09eb90cd8eb7705975333f8e49fc5fa64d0e9c70f68fdec6f4a923",
+      "rows": 7329,
+      "participants": 656
+    },
+    "PPG-BP": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\ppgbp_unified_v2_fixed.csv",
+      "sha256": "f18a8effefec7ed15103eb43e194ec4e99d50457ec015026eac5e9ba4fe81e41",
+      "rows": 218,
+      "participants": 218,
+      "segment_class_counts": {
+        "0": 79,
+        "1": 84,
+        "2": 55
+      }
+    },
+    "PulseDB-Vital": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\pulsedb_vital_unified_v2_fixed.csv",
+      "sha256": "24f4d338ced6fa1a4d4040358e727a36bf87247e27cd6d5257a004b3cdd878a1",
+      "rows": 7673,
+      "participants": 250,
+      "segment_class_counts": {
+        "0": 4388,
+        "1": 1960,
+        "2": 1325
+      }
+    },
+    "SWCS": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\ds4_unified_v2_fixed.csv",
+      "sha256": "ca7e9c90df7706be376c8835e9aa79106ceeaa31ef20c3945cd49d250c1a2b33",
+      "rows": 2554,
+      "participants": 115,
+      "segment_class_counts": {
+        "0": 1449,
+        "1": 749,
+        "2": 356
+      }
+    }
+  },
+  "seed": 42,
+  "bootstrap_reps": 2000
+}
