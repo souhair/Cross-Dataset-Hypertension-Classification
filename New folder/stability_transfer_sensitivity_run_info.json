@@ -1,0 +1,74 @@
+{
+  "purpose": "R2-3 KS-zero feature variability audit and K sensitivity",
+  "source": "Aurora-BP",
+  "original_script_path": "C:\\A- third year\\FinalProj\\aurora021020206\\stability_guided_transfer.py",
+  "original_script_sha256": "cc91c96df148114068aa340ed2054af741bf856f0e5c12f0f7ceaca480b3387e",
+  "targets": [
+    "PPG-BP",
+    "PulseDB-Vital",
+    "SWCS"
+  ],
+  "candidate_feature_count": 414,
+  "source_filtered_feature_count": 199,
+  "top_ks": [
+    25,
+    50,
+    100
+  ],
+  "min_subjects_for_ks": 10,
+  "splitter": "StratifiedGroupKFold with subject_id groups; same seed for all K",
+  "target_train_labels_used_in_feature_selection": false,
+  "target_test_data_used_in_feature_selection": false,
+  "target_train_features_used_as_unlabeled_calibration": true,
+  "model_training": "Aurora-BP source labels only; XGBoost settings inherited unchanged from stability_guided_transfer.py",
+  "primary_metric": "participant-equal-weighted pooled OOF macro OvR AUC; segment rows are weighted so each participant has equal total weight",
+  "bootstrap": "paired participant-cluster bootstrap on fixed OOF predictions; Bonferroni family size is number of K values multiplied by number of target cohorts",
+  "limitations": [
+    "Bootstrap intervals condition on fixed OOF predictions and do not include model-refitting uncertainty.",
+    "The stratified group splitter uses target labels to create folds, as in the original protocol; the KS ranking function receives only target-train features.",
+    "Target-train feature distributions are used for calibration, so the stability method is unsupervised target-calibrated/transductive rather than strict zero-shot."
+  ],
+  "inputs": {
+    "Aurora-BP": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\aurora_unified_v2_fixed.csv",
+      "sha256": "7660cf62ba09eb90cd8eb7705975333f8e49fc5fa64d0e9c70f68fdec6f4a923",
+      "rows": 7329,
+      "participants": 656
+    },
+    "PPG-BP": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\ppgbp_unified_v2_fixed.csv",
+      "sha256": "f18a8effefec7ed15103eb43e194ec4e99d50457ec015026eac5e9ba4fe81e41",
+      "rows": 218,
+      "participants": 218,
+      "segment_class_counts": {
+        "0": 79,
+        "1": 84,
+        "2": 55
+      }
+    },
+    "PulseDB-Vital": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\pulsedb_vital_unified_v2_fixed.csv",
+      "sha256": "24f4d338ced6fa1a4d4040358e727a36bf87247e27cd6d5257a004b3cdd878a1",
+      "rows": 7673,
+      "participants": 250,
+      "segment_class_counts": {
+        "0": 4388,
+        "1": 1960,
+        "2": 1325
+      }
+    },
+    "SWCS": {
+      "path": "C:\\A- third year\\FinalProj\\aurora021020206\\out_v2\\ds4_unified_v2_fixed.csv",
+      "sha256": "ca7e9c90df7706be376c8835e9aa79106ceeaa31ef20c3945cd49d250c1a2b33",
+      "rows": 2554,
+      "participants": 115,
+      "segment_class_counts": {
+        "0": 1449,
+        "1": 749,
+        "2": 356
+      }
+    }
+  },
+  "seed": 42,
+  "bootstrap_reps": 2000
+}
